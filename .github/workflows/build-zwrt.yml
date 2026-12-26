@@ -52,7 +52,7 @@ jobs:
           DEVICE: ${{ inputs.device }}
         run: |
           if [ -z "$DEVICE" ] || [ "$DEVICE" = "all" ]; then
-            echo 'matrix={"device":["f7005mv3","f7615mv30","g7615av5","g1615-cmcc"]}' >> "$GITHUB_OUTPUT"
+            echo 'matrix={"device":["sg350h","g1615-cmcc"]}' >> "$GITHUB_OUTPUT"
           else
             echo "matrix={\"device\":[\"${DEVICE}\"]}" >> "$GITHUB_OUTPUT"
           fi
