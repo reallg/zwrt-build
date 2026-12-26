@@ -10,8 +10,8 @@ on:
         type: choice
         options:
           - all
-          - g1615-cmcc
-          - sg350h
+          - zte_g1615-cmcc
+          - star_sg350h
         default: all
       enable_ccache:
         description: "启用 ccache + dl 缓存加速（首次建缓存，后续编译大幅提速）"
@@ -166,8 +166,8 @@ jobs:
           S="zwrt/bin/targets/zte/zx279133"
           R="$GITHUB_WORKSPACE/release/${D}"
           mkdir -p "$R"
-          cp -v "$S/zwrt-zte-zx279133-zte_${D}-squashfs-sysupgrade.bin" \
-                "$S/zwrt-zte-zx279133-zte_${D}-initramfs.itb" "$R/"
+          cp -v "$S/zwrt-zte-zx279133-${D}-squashfs-sysupgrade.bin" \
+                "$S/zwrt-zte-zx279133-${D}-initramfs.itb" "$R/"
           if [ "${ALL_KMODS}" = "true" ] && [ -d "$S/packages" ]; then
             tar -C "$S" -cf - packages | zstd -T0 -9 -o "$R/zwrt-kmods-packages-${D}.tar.zst"
           fi
