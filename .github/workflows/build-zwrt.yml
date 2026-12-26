@@ -10,10 +10,8 @@ on:
         type: choice
         options:
           - all
-          - f7005mv3
-          - f7615mv30
-          - g7615av5
           - g1615-cmcc
+          - sg350h
         default: all
       enable_ccache:
         description: "启用 ccache + dl 缓存加速（首次建缓存，后续编译大幅提速）"
@@ -22,7 +20,7 @@ on:
       all_kmods:
         description: "同时编译全部 kmod 模块并打包（适合自建 kmod 源）"
         type: boolean
-        default: false
+        default: true
 
 permissions:
   contents: write
