@@ -20,7 +20,7 @@ on:
       all_kmods:
         description: "同时编译全部 kmod 模块并打包（适合自建 kmod 源）"
         type: boolean
-        default: true
+        default: false
 
 permissions:
   contents: write
