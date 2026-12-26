@@ -18,7 +18,7 @@ Actions → **Build ZWRT Firmware** → Run workflow：
 
 | input | 默认 | 说明 |
 |---|---|---|
-| `device` | `all` | `all`（四机型并行）或 `f7005mv3` / `f7615mv30` / `g7615av5` / `g1615-cmcc` |
+| `device` | `all` | `all`或 `sg350h` / `` / `` / `g1615-cmcc` |
 | `enable_ccache` | `true` | 启用 ccache + dl 缓存 |
 | `all_kmods` | `false` | 编译全部 kmod 并打包 |
 
