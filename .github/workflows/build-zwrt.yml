@@ -167,7 +167,7 @@ jobs:
           R="$GITHUB_WORKSPACE/release/${D}"
           mkdir -p "$R"
           cp -v "$S/zwrt-zte-zx279133-${D}-squashfs-sysupgrade.bin" \
-                "$S/zwrt-zte-zx279133-${D}-initramfs.itb" \ "$S/zwrt-zte-zx279133-${D}.manifest" "$R/"
+                "$S/zwrt-zte-zx279133-${D}-initramfs.itb" "$R/"
           if [ "${ALL_KMODS}" = "true" ] && [ -d "$S/packages" ]; then
             tar -C "$S" -cf - packages | zstd -T0 -9 -o "$R/zwrt-kmods-packages-${D}.tar.zst"
           fi
