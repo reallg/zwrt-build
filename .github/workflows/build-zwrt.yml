@@ -2,7 +2,7 @@ name: Build ZWRT Firmware
 
 on:
   schedule:
-    - cron: "21 13 6 * *"
+    - cron: "21 13 */5 * *"
   workflow_dispatch:
     inputs:
       device:
