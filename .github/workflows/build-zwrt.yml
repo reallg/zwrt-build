@@ -132,15 +132,6 @@ jobs:
           if [ "${ENABLE_CCACHE}" = "true" ]; then
             printf '\nCONFIG_DEVEL=y\nCONFIG_CCACHE=y\n' >> zwrt/.config
           fi
-                    # ==== 打开 zmesh 全量编译，从而编入 zte_oem 模块 ====
-          # 先清除可能已存在的旧配置行（y/m/n 或 is not set 都删）
-          sed -i -E '/^(# )?CONFIG_ZMESH_BUILD_FULL(=| is not set)/d' zwrt/.config
-          printf '\nCONFIG_ZMESH_BUILD_FULL=y\n' >> zwrt/.config
-
-          # ==== 再显式启用 zmesh-mod-zte-oem 包（按需模式兜底）====
-          sed -i -E '/^(# )?CONFIG_PACKAGE_zmesh-mod-zte-oem(=| is not set)/d' zwrt/.config
-          printf 'CONFIG_PACKAGE_zmesh-mod-zte-oem=y\n' >> zwrt/.config
-          
           if [ "${ALL_KMODS}" = "true" ]; then
             echo "CONFIG_ALL_KMODS=y" >> zwrt/.config
           fi
