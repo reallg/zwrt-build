@@ -203,6 +203,6 @@ jobs:
           tag_name: ${{ needs.prepare.outputs.tag }}
           name: "ZWRT ${{ needs.prepare.outputs.tag }}"
           body: |
-            - Source: `fxfall/ZWRT@next` (`${{ needs.prepare.outputs.sha }}`)
+            - Source: `fxfall/ZWRT@master` (`${{ needs.prepare.outputs.sha }}`)
             - Devices: `${{ inputs.device || 'all' }}`（`configs/<device>.config`）
           files: release/*
